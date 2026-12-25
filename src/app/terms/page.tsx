@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionBg from "@/components/SectionBg";
+import FAQSection from "@/components/FAQSection";
+import { termsFaqs } from "@/data/faqs";
 import { COMMUNITY_ENABLED } from "@/lib/features";
 
 export const metadata: Metadata = {
@@ -307,6 +309,13 @@ export default function TermsPage() {
           </div>
         </div>
       </section>
+
+      {/* ──────────  FAQ  ────────── */}
+      <FAQSection
+        items={termsFaqs}
+        title="Questions about these terms"
+        className="border-t border-border"
+      />
     </>
   );
 }

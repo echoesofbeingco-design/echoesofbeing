@@ -82,6 +82,14 @@ export default function Navbar() {
             >
               About
             </Link>
+            <Link
+              href="/faq"
+              className={`text-sm transition-colors duration-300 hover:text-sage-600 ${
+                pathname === "/faq" ? "text-sage-600" : "text-forest"
+              }`}
+            >
+              FAQ
+            </Link>
 
             {/* Profile icon or Login link */}
             {!loading && (
@@ -185,6 +193,13 @@ export default function Navbar() {
               className="text-sm py-2"
             >
               About
+            </Link>
+            <Link
+              href="/faq"
+              onClick={() => toggleMobileNav(false)}
+              className="text-sm py-2"
+            >
+              FAQ
             </Link>
 
             {/* Auth in mobile */}

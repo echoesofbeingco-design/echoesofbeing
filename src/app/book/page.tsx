@@ -13,6 +13,8 @@ import {
 import { showToast } from "@/components/Toast";
 import { trackEvent } from "@/components/Analytics";
 import { formatDateOfBirth } from "@/lib/profile-fields";
+import FAQSection from "@/components/FAQSection";
+import { bookingFaqs } from "@/data/faqs";
 
 type Step = "type" | "time" | "details" | "done";
 
@@ -654,6 +656,15 @@ export default function BookPage() {
           </div>
         )}
       </section>
+
+      {/* FAQ — visible for logged-in visitors. No schema here: /book is
+          noindex and gated, so the FAQPage structured data lives on /faq. */}
+      <FAQSection
+        items={bookingFaqs}
+        title="Booking, payment and sessions"
+        schema={false}
+        className="border-t border-border"
+      />
     </>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionBg from "@/components/SectionBg";
+import FAQSection from "@/components/FAQSection";
+import { privacyFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -219,6 +221,13 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
+
+      {/* ──────────  FAQ  ────────── */}
+      <FAQSection
+        items={privacyFaqs}
+        title="Questions about your data"
+        className="border-t border-border"
+      />
     </>
   );
 }

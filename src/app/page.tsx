@@ -13,6 +13,8 @@ import FadeImage from "@/components/FadeImage";
 import ScrollZoom from "@/components/ScrollZoom";
 import FlowDecor from "@/components/FlowDecor";
 import CenterReveal from "@/components/CenterReveal";
+import FAQSection from "@/components/FAQSection";
+import { homeFaqs } from "@/data/faqs";
 import { COMMUNITY_ENABLED } from "@/lib/features";
 
 const steps = [
@@ -402,6 +404,13 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* ──────────  FAQ  ────────── */}
+      <FAQSection
+        items={homeFaqs}
+        title="Questions people often ask"
+        className="border-t border-border"
+      />
 
       {/* ──────────  Final CTA  ────────── */}
       <section className="py-12 md:py-20">

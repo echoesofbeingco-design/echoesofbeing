@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getPosts, getCategories } from "@/lib/sanity-queries";
 import BlogListClient from "./BlogListClient";
+import FAQSection from "@/components/FAQSection";
+import { echoesFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: "Echoes",
@@ -26,11 +28,18 @@ export default async function BlogPage({
   ]);
 
   return (
-    <BlogListClient
-      initialPosts={postsResult}
-      categories={categories}
-      initialSearch={search}
-      initialCategory={category}
-    />
+    <>
+      <BlogListClient
+        initialPosts={postsResult}
+        categories={categories}
+        initialSearch={search}
+        initialCategory={category}
+      />
+      <FAQSection
+        items={echoesFaqs}
+        title="About the Echoes journal"
+        className="border-t border-border"
+      />
+    </>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionBg from "@/components/SectionBg";
+import FAQSection from "@/components/FAQSection";
+import { servicesFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: "Services & Fees",
@@ -125,6 +127,13 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* ──────────  FAQ  ────────── */}
+      <FAQSection
+        items={servicesFaqs}
+        title="Fees and sessions, explained"
+        className="border-t border-border"
+      />
     </>
   );
 }

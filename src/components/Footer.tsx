@@ -50,6 +50,14 @@ export default function Footer() {
                   About
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/faq"
+                  className="text-sm text-muted hover:text-forest transition-colors duration-300"
+                >
+                  FAQ
+                </Link>
+              </li>
               {COMMUNITY_ENABLED && (
                 <li>
                   <Link

@@ -3,6 +3,8 @@ import Reveal from "@/components/Reveal";
 import SectionBg from "@/components/SectionBg";
 import FadeImage from "@/components/FadeImage";
 import ScrollZoom from "@/components/ScrollZoom";
+import FAQSection from "@/components/FAQSection";
+import { aboutFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: "About",
@@ -135,6 +137,13 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* ──────────  FAQ  ────────── */}
+      <FAQSection
+        items={aboutFaqs}
+        title="More about working with Nidhi"
+        className="border-t border-border"
+      />
     </>
   );
 }

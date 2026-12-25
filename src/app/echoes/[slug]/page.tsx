@@ -7,6 +7,8 @@ import FadeImage from "@/components/FadeImage";
 import PortableText from "@/components/PortableText";
 import BlogCard from "@/components/BlogCard";
 import ScrollZoom from "@/components/ScrollZoom";
+import FAQSection from "@/components/FAQSection";
+import { reflectionFaqs } from "@/data/faqs";
 
 export const dynamic = "force-dynamic";
 
@@ -64,6 +66,8 @@ export default async function BlogPostPage({
   });
 
   const readTime = post.estimatedReadTime || 3;
+
+  const faqs = reflectionFaqs[slug] ?? [];
 
   // JSON-LD structured data for SEO
   const jsonLd = {
@@ -197,6 +201,15 @@ export default async function BlogPostPage({
           </p>
         </div>
       </section>
+
+      {/* ── FAQ (only on reflections that have one) ── */}
+      {faqs.length > 0 && (
+        <FAQSection
+          items={faqs}
+          title="Questions this reflection raises"
+          className="border-t border-border"
+        />
+      )}
 
       {/* ── CTA ── */}
       <section className="py-12 md:py-16">

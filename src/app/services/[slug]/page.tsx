@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { services, getServiceBySlug } from "@/data/services";
 import Reveal from "@/components/Reveal";
 import ScrollZoom from "@/components/ScrollZoom";
+import FAQSection from "@/components/FAQSection";
+import { serviceDetailFaqs } from "@/data/faqs";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -38,6 +40,8 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) notFound();
+
+  const faqs = serviceDetailFaqs[slug] ?? [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -131,6 +135,15 @@ export default async function ServiceDetailPage({
           </blockquote>
         </Reveal>
       </section>
+
+      {/* ──────────  FAQ  ────────── */}
+      {faqs.length > 0 && (
+        <FAQSection
+          items={faqs}
+          title={`${service.title}: questions people ask`}
+          className="border-t border-border"
+        />
+      )}
 
       {/* ──────────  CTA  ────────── */}
       <section className="py-12 md:py-16">
